@@ -1,0 +1,16 @@
+name: Validate Compose & Scripts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Docker Compose manifests
+        run: bash scripts/validate.sh
+      - name: Lint shell scripts with ShellCheck
+        run: shellcheck scripts/*.sh
