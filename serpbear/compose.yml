@@ -1,0 +1,22 @@
+services:
+  serpbear:
+    image: towfiqi/serpbear:latest
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${PORT:-3000}:3000"
+    environment:
+      - USER_NAME=${SERPBEAR_USER:-admin}
+      - PASSWORD=${PASSWORD:?Set PASSWORD in .env}
+      - SECRET=${SECRET:?Set SECRET in .env}
+      - APIKEY=${APIKEY:?Set APIKEY in .env}
+      - SESSION_DURATION=${SESSION_DURATION:-24}
+      - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:-https://serpbear.example.com}
+      - SEARCH_CONSOLE_CLIENT_EMAIL=${SEARCH_CONSOLE_CLIENT_EMAIL:-}
+      - SEARCH_CONSOLE_PRIVATE_KEY=${SEARCH_CONSOLE_PRIVATE_KEY:-}
+    volumes:
+      - serpbear_appdata:/app/data
+
+volumes:
+  serpbear_appdata:

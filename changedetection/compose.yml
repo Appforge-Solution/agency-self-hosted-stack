@@ -1,0 +1,50 @@
+services:
+  changedetection:
+    image: ghcr.io/dgtlmoon/changedetection.io
+    container_name: changedetection
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${PORT:-5000}:5000"
+    environment:
+      - PORT=5000
+      - BASE_URL=${BASE_URL:?Set BASE_URL in .env}
+      - SALTED_PASS=${SALTED_PASS:?Set SALTED_PASS (or put behind VPN/Basic Auth) in .env}
+      - PLAYWRIGHT_DRIVER_URL=ws://browser-chrome:3000
+      - FETCH_WORKERS=${FETCH_WORKERS:-10}
+      - TZ=${TZ:-UTC}
+    depends_on:
+      - browser-chrome
+    networks:
+      - watch-net
+    volumes:
+      - changedetection-data:/datastore
+
+  # Isolated headless Chromium worker (never published to the host network).
+  # Only enable SYS_ADMIN if your host kernel requires it for Chrome sandboxing;
+  # alternatively pass a dedicated Chrome seccomp profile.
+  browser-chrome:
+    image: dgtlmoon/sockpuppetbrowser:latest
+    hostname: browser-chrome
+    restart: unless-stopped
+    shm_size: 2gb
+    cap_drop:
+      - ALL
+    cap_add:
+      - SYS_ADMIN
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - SCREEN_WIDTH=1920
+      - SCREEN_HEIGHT=1024
+      - MAX_CONCURRENT_CHROME_PROCESSES=${MAX_CONCURRENT_CHROME_PROCESSES:-10}
+    networks:
+      - watch-net
+
+networks:
+  watch-net:
+    driver: bridge
+
+volumes:
+  changedetection-data:
