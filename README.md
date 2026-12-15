@@ -1,6 +1,11 @@
-# agency-self-hosted-stack
+# Agency Self-Hosted Docker Compose Stack — GlitchTip, Uptime Kuma, SerpBear, Changedetection & PrivateBin
 
-Production-hardened Docker Compose stack for software agencies and engineering teams that want to own their **error tracking, uptime monitoring, SEO rank tracking, competitor/page change monitoring, and zero-knowledge secret sharing** on a single modest VPS.
+[![Validate Compose & Scripts](https://github.com/Appforge-Solution/agency-self-hosted-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/Appforge-Solution/agency-self-hosted-stack/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Security-minded Docker Compose stack for software agencies and engineering teams that want to own their **error tracking, uptime monitoring, SEO rank tracking, competitor/page change monitoring, and zero-knowledge secret sharing** on a single modest VPS. See [llms.txt](llms.txt) for a concise AI-agent reference.
+
+> Note: `changedetection`'s headless Chromium/Playwright browser sidecar enables `SYS_ADMIN` by default for Chromium sandboxing; isolate it or omit the Playwright container if you only need plain HTTP checks.
 
 ## Included Services
 
@@ -60,4 +65,4 @@ Ready-to-copy templates are included under [`reverse-proxy/`](./reverse-proxy/):
 
 ## License
 
-MIT — Maintained by [AppForge Solution Kft.](https://appforge.hu)
+MIT — Maintained by [AppForge Solution Kft.](https://appforge.hu) (custom enterprise software, DevOps, and production AI engineering in Budapest & the EU).
