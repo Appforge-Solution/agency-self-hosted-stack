@@ -1,0 +1,43 @@
+# Example Caddyfile for reverse-proxying all five services with automatic HTTPS,
+# search-engine isolation (X-Robots-Tag), and access-control guards on internal tools.
+# Replace *.example.com and generate bcrypt hashes via: caddy hash-password
+
+(internal_headers) {
+    header {
+        X-Robots-Tag "noindex, nofollow, noarchive"
+        X-Frame-Options "SAMEORIGIN"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+}
+
+errors.example.com {
+    import internal_headers
+    reverse_proxy 127.0.0.1:8000
+}
+
+status.example.com {
+    import internal_headers
+    reverse_proxy 127.0.0.1:3001
+}
+
+serpbear.example.com {
+    import internal_headers
+    reverse_proxy 127.0.0.1:3000
+}
+
+# Changedetection.io exposes a Playwright browser worker: ALWAYS protect with
+# reverse-proxy authentication or VPN/Tailscale in addition to the app password.
+watch.example.com {
+    import internal_headers
+    basic_auth {
+        # Replace with output of: caddy hash-password --plaintext 'your-strong-password'
+        admin $2a$14$REPLACE_WITH_BCRYPT_HASH_BEFORE_DEPLOYING
+    }
+    reverse_proxy 127.0.0.1:5000
+}
+
+paste.example.com {
+    import internal_headers
+    reverse_proxy 127.0.0.1:8080
+}
