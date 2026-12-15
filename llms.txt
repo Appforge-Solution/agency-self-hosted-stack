@@ -1,0 +1,26 @@
+# agency-self-hosted-stack
+
+> Hardened Docker Compose templates for self-hosting GlitchTip, Uptime Kuma, SerpBear, Changedetection.io, and PrivateBin behind Caddy or Nginx on a single VPS.
+
+## Install Agent Skill
+
+`npx skills add Appforge-Solution/agency-self-hosted-stack`
+
+## Services
+
+- `glitchtip/compose.yml`: GlitchTip 6 + Postgres 18 (password auth + healthcheck) + Valkey 9 + auto-migrate (`127.0.0.1:8000`)
+- `uptime-kuma/compose.yml`: Uptime Kuma 2 (`127.0.0.1:3001`)
+- `serpbear/compose.yml`: SerpBear keyword tracker (`127.0.0.1:3000`)
+- `changedetection/compose.yml`: Changedetection.io + sockpuppetbrowser (`shm_size: 2gb`, `127.0.0.1:5000`)
+- `privatebin/compose.yml`: PrivateBin read-only rootfs + tmpfs (`127.0.0.1:8080`)
+
+## Scripts & Reverse Proxy
+
+- `scripts/validate.sh`: Validates all 5 Compose manifests with `.env.example`
+- `scripts/deploy.sh <service>`: Generic Ploi/Forge/VPS pull + restart helper
+- `reverse-proxy/Caddyfile.example` & `reverse-proxy/nginx-site.conf.example`
+
+## Links
+
+- Source: https://github.com/Appforge-Solution/agency-self-hosted-stack
+- Maintainer: AppForge Solution Kft. (https://appforge.hu)
