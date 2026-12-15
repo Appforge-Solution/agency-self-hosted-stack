@@ -13,12 +13,13 @@ Security-minded Docker Compose stack for software agencies and engineering teams
 |---|---|---:|---|
 | **[GlitchTip](./glitchtip/)** | Open-source Sentry-compatible error & performance tracking (with Postgres 18 + Valkey 9 + auto-migrations) | `127.0.0.1:8000` | `glitchtip/glitchtip:6` |
 | **[Uptime Kuma](./uptime-kuma/)** | HTTP/TCP/SSL/DNS uptime monitoring & public status pages | `127.0.0.1:3001` | `louislam/uptime-kuma:2` |
-| **[SerpBear](./serpbear/)** | Self-hosted Google keyword rank tracker with Search Console integration | `127.0.0.1:3000` | `towfiqi/serpbear:latest` |
-| **[Changedetection.io](./changedetection/)** | Automated web page & pricing/compliance diff monitor with headless Chrome | `127.0.0.1:5000` | `ghcr.io/dgtlmoon/changedetection.io` |
-| **[PrivateBin](./privatebin/)** | Zero-knowledge encrypted pastebin for sharing credentials and `.env` secrets with clients | `127.0.0.1:8080` | `privatebin/nginx-fpm-alpine:latest` |
+| **[SerpBear](./serpbear/)** | Self-hosted Google keyword rank tracker with Search Console integration | `127.0.0.1:3000` | `towfiqi/serpbear:3.1.2` |
+| **[Changedetection.io](./changedetection/)** | Automated web page & pricing/compliance diff monitor with headless Chrome | `127.0.0.1:5000` | `ghcr.io/dgtlmoon/changedetection.io:0.71` + `dgtlmoon/sockpuppetbrowser:0.0.5` |
+| **[PrivateBin](./privatebin/)** | Zero-knowledge encrypted pastebin for sharing credentials and `.env` secrets with clients | `127.0.0.1:8080` | `privatebin/nginx-fpm-alpine:2.1.1` |
 
 ## Security-First Defaults
 
+- **Pinned image versions** (no `:latest` or untagged images): upgrades are deliberate. Bump the tag in the service's `compose.yml`, read the upstream release notes, back up the volume, then `docker compose pull && docker compose up -d`.
 - **Localhost-only port bindings** (`127.0.0.1:${PORT}`) so every app sits behind your TLS reverse proxy (Caddy, Nginx, Ploi, Laravel Forge, or Coolify).
 - **Mandatory secret guards** (`${VAR:?...}`) so Compose refuses to start with empty passwords or secret keys.
 - **Database auth hardened** (no `POSTGRES_HOST_AUTH_METHOD=trust`, explicit healthchecks before migrations and workers start).

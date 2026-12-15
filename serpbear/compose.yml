@@ -1,6 +1,6 @@
 services:
   serpbear:
-    image: towfiqi/serpbear:latest
+    image: towfiqi/serpbear:3.1.2
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
